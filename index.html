@@ -1,11 +1,11 @@
-<!doctype html><html lang="fa" dir="rtl"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>AutoPlaza · Room 14</title>
+<!doctype html><html lang="fa" dir="rtl"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>پلاس</title>
 <style>
 *{box-sizing:border-box}html{background:#efeee9}body{height:100vh;margin:0;overflow:hidden;background:radial-gradient(ellipse at 45% 45%,#fffefa,#ebe9e3 78%,#dedcd6);font:14px Tahoma,Arial;color:#292b29}canvas{position:fixed;inset:0;cursor:grab}canvas:active{cursor:grabbing}header,aside,footer{position:fixed;z-index:2}header{top:4%;left:3%;direction:ltr;letter-spacing:3px;font:600 16px Arial;letter-spacing:3px}small{display:block;font:11px Arial;letter-spacing:2px;color:#686860;margin-top:7px}aside{right:3%;top:4%;text-align:right;line-height:1.9}footer{bottom:3%;width:100%;text-align:center;pointer-events:none}nav{display:inline-flex;pointer-events:auto;background:#fffC;padding:5px;border-radius:28px;box-shadow:0 6px 26px #28211618;max-width:98%;flex-wrap:wrap;justify-content:center}button{border:none;background:none;border-radius:22px;padding:11px 16px;color:inherit;font:inherit;cursor:pointer}button:hover{background:#e8e7e2}button.on{background:#303331;color:white}p{font-size:12px;color:#62625c;margin:12px 0 0}label{cursor:pointer;font-size:12px}input{accent-color:#363934;vertical-align:middle}#status{position:absolute;top:50%;width:100%;text-align:center}
 @media(max-width:680px){button{padding:10px;font-size:12px}aside{font-size:12px}header{font-size:12px}p{font-size:10px}}
 select{font:inherit;border:1px solid #ccc9c2;border-radius:20px;padding:5px 10px;background:#fffd;color:inherit}</style>
 <div id="status">در حال بارگذاری مدل…</div>
-<header>AUTOPLAZA<small>ROOM &nbsp; / &nbsp; 14</small></header>
-<aside><select id="mode" aria-label="انتخاب کمد"><option>هر دو کمد</option><option>کمد ۲۲۰ سانتی‌متری</option><option>کمد ۳۴۰ سانتی‌متری</option></select><br><label><input id="extra" type="checkbox"> صفحات جانبی پشت</label></aside>
+<header>AUTOPLAZA<small style="font: bold 16px Tahoma;letter-spacing:normal">پلاس</small></header>
+<aside><select id="mode" aria-label="انتخاب کمد"><option>هر دو کمد</option><option>کمد ۲۲۰ سانتی‌متری</option><option>کمد ۳۴۰ سانتی‌متری</option></select><br><label><input id="extra" type="checkbox" checked> صفحات جانبی پشت</label></aside>
 <footer><nav><button class="on">سه‌رخ</button><button>روبه‌رو</button><button>پشت</button><button>چرخش</button><button>تمام‌صفحه</button><button title="ذخیره تصویر">ذخیرهٔ نما</button></nav>
 <p>کشیدن برای چرخش &nbsp; · &nbsp; اسکرول برای زوم &nbsp; · &nbsp; کلیک راست و کشیدن برای جابه‌جایی</p></footer>
 <script type="module">
@@ -1738,7 +1738,7 @@ for(const [id,l,h,faces] of [[3, [2.484, 0.884, -0.227], [2.7842, 0.9, 0.227], [
  }
  g.setAttribute('uv1',uv1);g.setAttribute('edgeShade',new T.Float32BufferAttribute(shade,1))
  const mesh=new T.Mesh(g,mat);mesh.position.set(...mid);groups[id<59?1:0].add(mesh)
- if(id===58||id===63){wings.push(mesh);mesh.visible=false}
+ if(id===58||id===63){wings.push(mesh);mesh.visible=document.querySelector("#extra").checked}
 }
 scene.add(new T.HemisphereLight(0xfffaf3,0xe3e6ee,1.22))
 function light(x,y,z,power,color){let d=new T.DirectionalLight(color,power);d.position.set(x,y,z);scene.add(d)}
@@ -1777,7 +1777,7 @@ extra.onchange=()=>{wings.forEach(m=>m.visible=extra.checked);frame(view)}
 buttons.slice(0,3).forEach((b,i)=>b.onclick=()=>frame(i))
 buttons[3].onclick=()=>{orbit.autoRotate=!orbit.autoRotate;active(orbit.autoRotate?3:-1)}
 buttons[4].onclick=()=>document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen()
-buttons[5].onclick=()=>{let a=document.createElement('a'),c=document.createElement('canvas');c.width=renderer.domElement.width;c.height=renderer.domElement.height;let q=c.getContext('2d');q.fillStyle='#eeeDE8';q.fillRect(0,0,c.width,c.height);q.drawImage(renderer.domElement,0,0);a.href=c.toDataURL();a.download='Room14.png';a.click()}
+buttons[5].onclick=()=>{let a=document.createElement('a'),c=document.createElement('canvas');c.width=renderer.domElement.width;c.height=renderer.domElement.height;let q=c.getContext('2d');q.fillStyle='#eeeDE8';q.fillRect(0,0,c.width,c.height);q.drawImage(renderer.domElement,0,0);a.href=c.toDataURL();a.download='Plus.png';a.click()}
 orbit.addEventListener('start',()=>{orbit.autoRotate=false;active(-1)})
 orbit.addEventListener('change',()=>dirty=true)
 status.remove()
